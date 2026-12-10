@@ -1,0 +1,108 @@
+.fc-model-search-backdrop { position: fixed; inset: 0; z-index: 70; background: rgb(255 255 255 / .4) }
+.fc-model-search-dialog {
+  position: fixed; z-index: 71; inset: min(8dvh, 72px) 0 auto; margin-inline: auto;
+  display: flex; width: min(640px, calc(100vw - 20px)); max-height: min(820px, calc(100dvh - min(8dvh, 72px) - 8px)); overflow: hidden;
+  border: 1px solid var(--fc-line); border-radius: 12px; background: var(--fc-panel); color: var(--fc-ink);
+  box-shadow: var(--fc-dialog-shadow); font: 400 var(--fc-text-sm) var(--fc-sans);
+}
+.fc-search-catalog { display: flex; flex-direction: column; width: 100%; min-width: 0 }
+.fc-search-catalog svg { flex: none }
+.fc-search-input {
+  display: flex; flex: none; align-items: center; gap: 8px; min-height: 56px; padding: 0 12px;
+  border-bottom: 1px solid var(--fc-line); color: var(--fc-control-muted);
+}
+.fc-search-input input { flex: 1; min-width: 0; color: var(--fc-ink); outline: none; font: inherit }
+.fc-search-input input::placeholder { color: var(--fc-placeholder) }
+.fc-search-clear-input {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--fc-radius); cursor: pointer;
+}
+.fc-search-catalog-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.fc-search-section { padding: 8px 12px; border-bottom: 1px solid var(--fc-line-light) }
+.fc-search-section:last-child { border-bottom: 0 }
+.fc-search-section [cmdk-group-heading] {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--fc-muted-light);
+  font-size: 12px; line-height: 16px;
+}
+.fc-search-featured [cmdk-group-items] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.fc-search-feature {
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 6px 7px;
+  border: 1px solid transparent; border-radius: 7px; background: var(--fc-hover); cursor: pointer;
+}
+.fc-search-feature[aria-selected=true] { border-color: var(--fc-line); background: var(--fc-pressed) }
+.fc-search-feature-icon {
+  position: relative; display: grid; flex: none; place-items: center; width: 32px; height: 32px;
+  overflow: hidden; border-radius: 6px; background: var(--fc-panel);
+}
+.fc-search-feature-icon .fc-picker-icon { border: 0 }
+.fc-search-feature-icon > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.fc-search-feature-details { display: grid; min-width: 0; line-height: 17px }
+.fc-search-feature-details > span { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px }
+.fc-search-feature-details small { display: flex; min-width: 0; color: var(--fc-muted); white-space: nowrap; font-size: 12px }
+.fc-search-feature-details small > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.fc-search-feature-details small > span + span { flex: none; white-space: pre }
+.fc-search-badge {
+  display: inline-flex; flex: none; align-items: center; gap: 2px; padding: 0 4px; border-radius: var(--fc-radius);
+  background: #a6dd12; color: #263600; font-size: 10px; font-weight: 600; line-height: 14px;
+}
+.fc-search-badge[data-trending=true] { color: #402200; background: #ffa62c }
+.fc-search-badge svg { width: 10px; height: 10px }
+.fc-search-history, .fc-search-tasks { display: flex; flex-wrap: wrap; gap: 6px }
+.fc-search-history-item, .fc-search-task {
+  display: flex; align-items: center; gap: 4px; max-width: 100%; min-height: 28px; padding: 2px 8px;
+  background: var(--fc-hover); font-size: 13px; line-height: 18px; cursor: pointer;
+}
+.fc-search-history-item { max-width: min(100%, 255px); border-radius: 6px }
+.fc-search-history-item > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.fc-search-history-item .fc-picker-icon { width: 16px; height: 16px }
+.fc-search-history-item .fc-picker-icon > svg { width: 12px; height: 12px }
+.fc-search-history-actions { display: flex; justify-content: flex-end; margin-top: 6px }
+.fc-search-empty-history { padding: 2px 0; color: var(--fc-muted-light); font-size: 12px }
+.fc-search-tabs {
+  display: flex; width: fit-content; max-width: 100%; margin-bottom: 8px; padding: 2px;
+  border: 1px solid var(--fc-line-light); border-radius: var(--fc-radius); background: var(--fc-hover);
+}
+.fc-search-tabs button {
+  min-height: 28px; padding: 0 13px; border: 1px solid transparent; border-radius: var(--fc-radius);
+  color: var(--fc-muted); font-size: 13px; cursor: pointer;
+}
+.fc-search-tabs button[data-state=active] { border-color: var(--fc-control-border); background: var(--fc-panel); color: var(--fc-ink) }
+.fc-search-tasks[hidden] { display: none }
+.fc-search-task { border-radius: 999px; padding-inline: 10px }
+.fc-search-task[aria-selected=true], .fc-search-history-item[aria-selected=true] { background: var(--fc-pressed) }
+.fc-search-models { padding-bottom: 8px }
+.fc-search-model-row { display: flex; align-items: center; gap: 7px; min-height: 40px; border-radius: 6px; cursor: pointer }
+.fc-search-model-row[aria-selected=true] { background: var(--fc-hover) }
+.fc-search-model-row .fc-picker-icon { width: 24px; height: 24px }
+.fc-search-model-name, .fc-search-model-row code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.fc-search-model-name { flex: 0 1 auto; max-width: 44% }
+.fc-search-model-row code { flex: 1; color: var(--fc-muted-light); font: 400 11px/16px var(--fc-mono) }
+.fc-search-model-row .fc-model-capability { font-size: 10px; line-height: 14px }
+.fc-search-message { display: grid; justify-items: center; gap: 6px; padding: 12px; text-align: center; color: var(--fc-muted-light) }
+.fc-search-message button { padding: 4px 8px; border: 1px solid var(--fc-control-border); border-radius: var(--fc-radius); cursor: pointer }
+.fc-search-footer {
+  display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 8px; min-height: 36px;
+  padding: 4px 12px; border-top: 1px solid var(--fc-line-light); color: var(--fc-muted); font-size: 12px;
+}
+.fc-search-footer :is(span, button) { display: inline-flex; align-items: center; gap: 5px }
+.fc-search-all-results {
+  display: inline-flex; align-items: center; gap: 8px; margin-inline-end: auto; color: var(--fc-ink); font-size: var(--fc-text-sm);
+}
+.fc-search-all-results:hover { text-decoration: underline }
+.fc-search-footer kbd { padding-inline: 5px; border-radius: var(--fc-radius); background: var(--fc-pressed); font: inherit }
+.fc-search-all-shortcut { margin-inline-end: 16px }
+.fc-search-footer button, .fc-search-history-actions button { padding: 2px 4px; border-radius: var(--fc-radius); color: var(--fc-muted-light); font-size: 12px; cursor: pointer }
+.fc-search-catalog button:hover { background: var(--fc-hover) }
+.fc-search-catalog :is(button, a):focus-visible { outline: none; box-shadow: var(--fc-focus-ring) }
+
+@media (max-width: 545px) {
+  .fc-model-search-dialog { inset-block-start: 10px; max-height: calc(100dvh - 20px) }
+  .fc-search-featured [cmdk-group-items] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .fc-search-feature-details small { font-size: 11px }
+  .fc-search-tabs button { padding-inline: clamp(5px, 2.3vw, 13px) }
+  .fc-search-model-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 0 6px; padding-block: 4px }
+  .fc-search-model-row > .fc-picker-icon { grid-row: span 2 }
+  .fc-search-model-name { grid-column: 2; grid-row: 1; max-width: none }
+  .fc-search-model-row code { grid-column: 2 / -1; grid-row: 2; font-size: 10px }
+  .fc-search-model-row > .fc-search-badge { grid-column: 3; grid-row: 1 }
+  .fc-search-model-row > .fc-model-capability { grid-column: 4; grid-row: 1 }
+}

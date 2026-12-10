@@ -1,0 +1,107 @@
+/* Light UI tokens and font metrics from the supplied fal.ai stylesheet. */
+@font-face { font-family: "Public Sans Rounded"; src: url("/false/fonts/public-sans-rounded-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap }
+@font-face { font-family: "Public Sans Rounded"; src: url("/false/fonts/public-sans-rounded-medium.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap }
+@font-face { font-family: "Public Sans Rounded"; src: url("/false/fonts/public-sans-rounded-semibold.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap }
+@font-face { font-family: "Public Sans Rounded"; src: url("/false/fonts/public-sans-rounded-bold.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap }
+@font-face {
+  font-family: "Public Sans Rounded Fallback";
+  src: local("Arial");
+  ascent-override: 90.07%;
+  descent-override: 21.33%;
+  line-gap-override: 0%;
+  size-adjust: 105.47%;
+}
+@font-face { font-family: Focal; src: url("/false/fonts/focal-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap }
+@font-face { font-family: Focal; src: url("/false/fonts/focal-medium.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap }
+@font-face { font-family: Focal; src: url("/false/fonts/focal-bold.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap }
+@font-face {
+  font-family: "Focal Fallback";
+  src: local("Arial");
+  ascent-override: 97.99%;
+  descent-override: 25.23%;
+  line-gap-override: 0%;
+  size-adjust: 103.07%;
+}
+@font-face { font-family: "Chivo Mono"; src: url("/false/fonts/chivo-mono.woff2") format("woff2"); font-style: normal; font-weight: 300 600; font-display: swap }
+@font-face {
+  font-family: "Chivo Mono Fallback";
+  src: local("Arial");
+  ascent-override: 71.49%;
+  descent-override: 19.01%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
+
+:root {
+  --fc-sans: "Public Sans Rounded", "Public Sans Rounded Fallback", sans-serif;
+  --fc-heading: Focal, "Focal Fallback", sans-serif;
+  --fc-mono: "Chivo Mono", "Chivo Mono Fallback", monospace;
+  --fc-text-xs: 12px / 16px;
+  --fc-text-sm: 14px / 20px;
+  --fc-text-base: 16px / 24px;
+  --fc-heading-base: 16px / 16px;
+  --fc-heading-xl: 20px / 28px;
+  --fc-heading-2xl: 24px / 32px;
+  --fc-track-heading: -.02em;
+  --fc-track-base: -.01em;
+
+  --fc-alpha: 22 22 22;
+  --fc-bg: rgb(244 244 244);
+  --fc-panel: rgb(255 255 255);
+  --fc-card: rgb(var(--fc-alpha) / .03);
+  --fc-ink: rgb(32 32 32);
+  --fc-ink-strong: rgb(25 25 25);
+  --fc-muted: rgb(var(--fc-alpha) / .8);
+  --fc-muted-light: rgb(var(--fc-alpha) / .7);
+  --fc-placeholder: rgb(var(--fc-alpha) / .6);
+  --fc-control-muted: rgb(74 74 74);
+  --fc-field-bg: rgb(var(--fc-alpha) / .03);
+  --fc-hover: rgb(var(--fc-alpha) / .05);
+  --fc-pressed: rgb(var(--fc-alpha) / .1);
+  --fc-line-light: rgb(var(--fc-alpha) / .05);
+  --fc-line: rgb(var(--fc-alpha) / .1);
+  --fc-line-strong: rgb(var(--fc-alpha) / .15);
+  --fc-control-border: var(--fc-line-strong);
+  --fc-control-hover-border: rgb(var(--fc-alpha) / .2);
+  --fc-accent: rgb(120 58 251);
+  --fc-accent-hover: hsl(264.608 87.1486% 48.8235%);
+  --fc-focus: rgb(133 83 255);
+  --fc-focus-ring: 0 0 0 3px var(--fc-focus);
+  --fc-field-focus: var(--fc-ink);
+  --fc-purple-ink: rgb(87 24 192);
+  --fc-accent-soft: rgb(120 58 251 / .1);
+  --fc-danger: #a1272d;
+  --fc-radius-sm: 2px;
+  --fc-radius: 4px;
+  --fc-radius-lg: 8px;
+  --fc-control-height: 32px;
+  --fc-control-duration: 160ms;
+  --fc-popover-shadow: 0 0 0 .5px rgb(0 0 0 / .2), 0 1px 1px -.5px rgb(0 0 0 / .05), 0 3px 3px -1.5px rgb(0 0 0 / .05), 0 6px 6px -3px rgb(0 0 0 / .05), 0 12px 12px -6px rgb(0 0 0 / .05);
+  --fc-dialog-shadow: 0 10px 10px -5px rgb(0 0 0 / .04), 0 20px 25px -5px rgb(0 0 0 / .1);
+  --fc-dialog-backdrop: rgb(255 255 255 / .8);
+}
+
+body {
+  background: var(--fc-panel);
+  color: var(--fc-ink);
+  font: 400 var(--fc-text-base) var(--fc-sans);
+}
+
+:is(.assets-dialog, .fc-key-dialog) {
+  border: 1px solid var(--fc-line);
+  border-radius: var(--fc-radius);
+  background: var(--fc-panel);
+  color: var(--fc-ink);
+  box-shadow: var(--fc-dialog-shadow);
+  font: 400 var(--fc-text-sm) var(--fc-sans);
+}
+
+:where(.fc-app, .assets-dialog, .fc-key-dialog, .fc-asset-picker) :focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--fc-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fc-control-duration: 0ms }
+}

@@ -1,0 +1,62 @@
+.fc-app.fc-settings-page { background: var(--fc-panel) }
+.fc-settings-title { display: grid; gap: 4px; padding: 24px 16px; border-bottom: 1px solid var(--fc-line) }
+.fc-settings-title h1 { color: var(--fc-ink-strong); font: 500 var(--fc-heading-2xl) var(--fc-heading); line-height: 1; letter-spacing: var(--fc-track-heading) }
+.fc-settings-title p { color: var(--fc-muted); font-size: 14px; line-height: 21px }
+.fc-settings-layout { display: grid; grid-template-columns: 288px minmax(0, 1fr); flex: 1 }
+.fc-settings-nav { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-right: 1px solid var(--fc-line) }
+.fc-settings-nav a { display: flex; gap: 8px; align-items: center; min-height: var(--fc-control-height); padding: 0 8px; border-radius: var(--fc-radius); font-weight: 500 }
+.fc-settings-nav a:hover { background: var(--fc-hover) }
+.fc-settings-nav a[aria-current=page] { background: var(--fc-hover); color: var(--fc-ink-strong) }
+.fc-settings-main { min-width: 0; padding: 24px 16px 40px }
+.fc-keys-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px }
+.fc-keys-heading h2 { font: 500 var(--fc-text-base) var(--fc-heading) }
+.fc-keys-heading p { font-size: 12px; line-height: 16px; color: var(--fc-muted) }
+.fc-settings-page .fc-key-add { min-height: 32px; padding-inline: 10px 12px; font-size: 12px; font-weight: 600; white-space: nowrap }
+.fc-settings-page .fc-key-add svg { color: #686868 }
+.fc-key-panel { border: 1px solid var(--fc-line-strong); border-radius: var(--fc-radius); overflow: hidden }
+.fc-key-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; font-size: 12px }
+.fc-key-table th { height: 40px; padding: 0 12px; font-weight: 500; text-align: start; border-bottom: 1px solid var(--fc-line-light); color: var(--fc-muted) }
+.fc-key-table th:nth-child(1) { width: 40% }
+.fc-key-table th:nth-child(2) { width: 27% }
+.fc-key-table td { padding: 10px 12px; border-bottom: 1px solid var(--fc-line-light); overflow-wrap: anywhere }
+.fc-key-table td[colspan] { padding: 0 }
+.fc-key-table tr:last-child td { border-bottom: 0 }
+.fc-key-table td strong { font-size: 14px; font-weight: 600 }
+.fc-key-provider { display: flex; align-items: center; justify-content: space-between; gap: 4px }
+.fc-key-provider .fc-icon-button { flex-shrink: 0 }
+.fc-key-empty { display: flex; align-items: center; justify-content: center; flex-direction: column; min-height: 240px; gap: 4px; text-align: center }
+.fc-key-empty-icon { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: var(--fc-radius); background: var(--fc-hover); color: var(--fc-muted-light) }
+.fc-key-empty h2 { font-size: 14px; font-weight: 600 }
+.fc-key-empty p { color: var(--fc-muted) }
+.fc-key-empty button { margin-top: 12px }
+
+.fc-key-dialog { --fc-primary-bg: var(--fc-ink); --fc-primary-hover: #4a4a4a; width: min(512px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: auto }
+.fc-key-dialog::backdrop { background: var(--fc-dialog-backdrop) }
+.fc-key-dialog form { display: grid; gap: 16px }
+.fc-key-dialog h2 { font-size: 18px; line-height: 28px; font-weight: 600 }
+.fc-key-dialog-heading { display: flex; align-items: center; justify-content: space-between }
+.fc-key-dialog .fc-key-dialog-heading .fc-icon-button { min-width: 24px; min-height: 24px; border-radius: 2px }
+.fc-key-fields { display: grid; min-width: 0; margin: 0; padding: 0; border: 0; gap: 12px }
+.fc-key-fields :is(label, .fc-key-field) { display: grid; gap: 8px; min-width: 0; font-size: 14px; font-weight: 500 }
+.fc-key-dialog .fc-key-fields :is(.fc-select, .fc-control) { min-height: 40px; padding-inline: 12px }
+.fc-key-dialog .fc-key-fields .fc-control { border-color: var(--fc-control-border) }
+.fc-key-dialog-actions { display: flex; justify-content: flex-end; gap: 8px }
+.fc-key-dialog .fc-key-dialog-actions button { min-height: 40px; padding-inline: 16px; font-size: 16px; font-weight: 600 }
+.fc-key-dialog .fc-control[readonly] { color: var(--fc-muted) }
+
+.fc-settings-muted { color: var(--fc-muted) }
+.fc-storage-heading, .fc-storage-feedback { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px }
+.fc-storage-heading h2, .fc-storage-details dt { font-size: 14px; font-weight: 600 }
+.fc-storage-details { margin: 0 }
+.fc-storage-details > div { display: grid; grid-template-columns: minmax(80px, 144px) minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--fc-line) }
+.fc-storage-details dd { margin: 0; color: var(--fc-muted); overflow-wrap: anywhere }
+.fc-storage-feedback { justify-content: flex-start; flex-wrap: wrap }
+.fc-storage-connected { --fc-primary-bg: #15803d; --fc-primary-hover: #166534 }
+.fc-key-panel .fc-storage-feedback { border-top: 1px solid var(--fc-line) }
+
+@media (max-width: 700px) {
+  .fc-settings-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr }
+  .fc-settings-nav { flex-direction: row; padding: 8px 16px; border-right: 0; border-bottom: 1px solid var(--fc-line) }
+  .fc-settings-main { padding-top: 16px }
+  .fc-key-table :is(th, td) { padding-inline: 8px }
+}
